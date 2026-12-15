@@ -128,6 +128,8 @@ export function setupParents(button: HTMLElement, settings: Settings, counts: Re
 
   const tip = document.querySelector<HTMLElement>('#lock-tip')!;
   let tipTimer = 0;
+  /** Make any button open the gate after a 3 s hold; `early` says how it works when let go too soon. */
+  const bind = (button: HTMLElement, early?: () => void) => {
   const cancel = () => { clearTimeout(timer); button.classList.remove('holding'); };
   button.onpointerdown = () => {
     tip.hidden = true;
@@ -137,11 +139,16 @@ export function setupParents(button: HTMLElement, settings: Settings, counts: Re
   button.onpointerleave = button.onpointercancel = cancel;
   button.onpointerup = () => {
     if (button.classList.contains('holding')) {   // let go too early: say how it works
-      tip.hidden = false;
-      clearTimeout(tipTimer);
-      tipTimer = window.setTimeout(() => { tip.hidden = true; }, 4000);
+      if (early) early(); else {
+        tip.hidden = false;
+        clearTimeout(tipTimer);
+        tipTimer = window.setTimeout(() => { tip.hidden = true; }, 4000);
+      }
     }
     cancel();
   };
   button.oncontextmenu = e => e.preventDefault();
+  };
+  bind(button);
+  return bind;
 }

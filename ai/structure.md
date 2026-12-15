@@ -17,7 +17,7 @@
 - `src/zoom.ts` — two-finger zoom/pan (CSS transform of `#stage`) and mouse wheel.
 
 ## Screens and helpers
-- `src/gallery.ts` — picture picker and art gallery (save button, golden frame).
+- `src/gallery.ts` — (also hosts a second parents button on the topics page) picture picker and art gallery (save button, golden frame).
 - `src/parents.ts` — lock gate and settings panel (`Settings` type, defaults).
 - `src/voices.ts` — parents' tip recorder inside the settings dialog.
 - `src/welcome.ts` — start page, first visit only (`?welcome` shows it again).

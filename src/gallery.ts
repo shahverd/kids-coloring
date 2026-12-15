@@ -1,10 +1,11 @@
 import { asset } from './assets';
 import { unlocked } from './vault';
 import { lists } from './lists';
-import { icon, type IconName } from './icons';
+import { familyIcon, icon, type IconName } from './icons';
 
 /** Two child-friendly pages: 'pick' = big picture cards by topic, 'art' = the wall of colored pictures. */
 export interface GalleryOptions {
+  bindParents: (button: HTMLElement, early: () => void) => void;   // the parents' 3-second button
   files: Record<string, string>;
   thumbs: Record<string, string>;     // colored pictures, as image URLs
   download: (path: string) => void;
@@ -40,13 +41,15 @@ export function setupGallery(o: GalleryOptions) {
     const shown = mode === 'pick' ? all.filter(p => o.listOf(p) === tab) : Object.keys(o.files).sort().filter(p => o.thumbs[p]);   // also from topics that are switched off
     const title = lists.find(l => l.id === tab)?.title;
     const header = `<div class="top">${mode === 'pick' && tab ? `<button class="close back" data-back="1" aria-label="برگشت">${arrow}</button>` : ''}<button class="close" aria-label="برگشت به نقاشی">${icon('brush')}</button>
-        <h2>${mode === 'art' ? `${icon('cup')} گالری من` : title ?? 'کدوم رو رنگ کنیم؟'}</h2></div>`;
+        <h2>${mode === 'art' ? `${icon('cup')} گالری من` : title ?? 'کدوم رو رنگ کنیم؟'}</h2>${topics ? `<button class="lock2" aria-label="والدین (سه ثانیه نگه دارید)"><span class="icon">${familyIcon}</span><b>والدین</b></button>` : ''}</div>`;
     const body = topics
       ? `<div class="cats">${tabs.map(l => `<button data-tab="${l.id}"><b>${icon(tabIcon[l.id] ?? 'palette')}</b>${l.title}</button>`).join('')}</div>
-         ${unlocked() ? '' : '<p class="cats-note">🔐 برای دیدن دسته‌بندی‌های آموزشی بیشتر، بابا و مامان باید رمز را در بخش «والدین» وارد کنند.</p>'}`
+         ${unlocked() ? '' : '<p class="cats-note">🔐 بابا و مامان! برای دیدن دسته‌بندی‌های آموزشی بیشتر، دکمه‌ی «والدین» بالای همین صفحه را <b>۳ ثانیه</b> نگه دارید و رمز سه‌رقمی والدین را وارد کنید 👆</p>'}`
       : `<div class="grid">${shown.map(card).join('') || `<button class="card none close">${icon('palette')}<span>اولین نقاشیت رو رنگ کن!</span></button>`}</div>`;
     root.className = 'page-' + mode;
     root.innerHTML = header + body;
+    const lock = root.querySelector<HTMLElement>('.lock2');
+    if (lock) o.bindParents(lock, () => note('بابا و مامان! این دکمه را ۳ ثانیه نگه دارید.'));
     loadPreviews();
   }
 

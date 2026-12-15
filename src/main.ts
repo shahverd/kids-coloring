@@ -509,13 +509,14 @@ function snapshot() {
   const thumb = makeThumb();
   if (thumb) thumbs[path] = thumb; else delete thumbs[path];
 }
-const openGallery = setupGallery({ files, thumbs, download, isDone, paths: () => paths, listOf, current: () => current, prepare: () => { save(); snapshot(); }, pick: pickPicture, back: () => void transition(() => { document.querySelector<HTMLElement>('#gallery')!.hidden = true; }) });
+let bindParents: (b: HTMLElement, early?: () => void) => void = () => {};   // set by setupParents below
+const openGallery = setupGallery({ bindParents: (b, early) => bindParents(b, early), files, thumbs, download, isDone, paths: () => paths, listOf, current: () => current, prepare: () => { save(); snapshot(); }, pick: pickPicture, back: () => void transition(() => { document.querySelector<HTMLElement>('#gallery')!.hidden = true; }) });
 $('#pick').onclick = () => browse('pick');
 $('#wall').onclick = () => browse('art');
 $('#lock .icon').innerHTML = familyIcon;
 $('#pick b').innerHTML = icon('crayon');
 $('#wall b').innerHTML = icon('picture');
-setupParents($('#lock'), settings, counts, {
+bindParents = setupParents($('#lock'), settings, counts, {
   get tipped() { return pictureCountWithTips(); },
   onOpen: () => { save(); buddies.stop(); }, onPreview: sound.apply, onSave: applySettings,
   pictures: () => Object.keys(files).sort().map(path => ({ path, url: files[path], list: listOf(path) })),

@@ -1,5 +1,7 @@
 # Changelog (newest first)
 
+- 3D button skin (gloss, bevel, thickness, shadow) across the app; parents' hold-button also on the topics page with a hint for parents.
+
 - Gallery picks a topic first, then pictures (back arrow); 9 new guard-dog pictures added (guards/05–13).
 
 - Themed content is encrypted in the build and hidden until parents enter the 3-digit code.

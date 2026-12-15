@@ -586,3 +586,41 @@ header h1 img { border-radius: 10px; }
 #helper .present .prizes figure { aspect-ratio: auto; outline: 0; width: auto; padding: 4px 6px; border: 0; border-radius: 0; background: none; box-shadow: none; }
 #welcome .friends img { width: min(30vw, 15dvh, 150px); }
 #welcome .pals { margin-top: 8px; }
+
+/* ---- 3D skin (light from the top left) ------------------------------------------------------------
+   Every button is a glossy dome: colour gradient + specular spot + bounce light + fine dots, with a rim, an inner bevel,
+   a solid "thickness" under it and a soft cast shadow. Pressing sinks it into the page. */
+nav button, #places button, #unzoom, .close, .tabs button, .cats button, .lock2 {
+  background:
+    radial-gradient(120% 80% at 26% 6%, #fffe 0, #fff7 20%, #fff0 50%),
+    radial-gradient(90% 55% at 50% 128%, color-mix(in srgb, var(--c), #fff 55%) 0, #fff0 64%),
+    radial-gradient(#fff4 1.4px, #fff0 2px) 0 0 / 9px 9px,
+    linear-gradient(165deg, color-mix(in srgb, var(--c), #fff 30%), var(--c) 45%, color-mix(in srgb, var(--c), #000 24%));
+  border-color: color-mix(in srgb, var(--c), #fff 72%);
+  box-shadow: inset 0 3px 2px #fffc, inset 0 -9px 7px #0003, inset 4px 0 5px #fff4, inset -4px 0 5px #0002,
+    0 6px 0 color-mix(in srgb, var(--c), #000 42%), 0 8px 0 #0003, 0 16px 14px #0005;
+}
+nav button:active, #places button:active, #unzoom:active, .close:active, .tabs button:active, .cats button:active, .lock2:active {
+  box-shadow: inset 0 3px 8px #0005, inset 0 -3px 3px #fff4, 0 1px 0 color-mix(in srgb, var(--c), #000 42%), 0 3px 4px #0004; }
+nav button svg, #places button svg, .close svg, .tabs svg, .cats svg { filter: drop-shadow(0 3px 0 #0005) drop-shadow(0 6px 4px #0003); }
+.cats button { border-radius: 26px; }
+.lock2 { --c: #ffd54a; width: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 3px 2px;
+  border: 3px dashed var(--ink); border-radius: 16px; color: var(--ink); text-shadow: 0 1px 0 #fff8; -webkit-touch-callout: none; }
+.lock2 .icon, .lock2 b { pointer-events: none; }
+.lock2 svg.family { width: 38px; height: 28px; fill: initial; stroke: none; }
+.lock2 b { font-size: .75rem; line-height: 1.2; white-space: nowrap; }
+.lock2.holding { scale: 1.1; animation: fill-up 3s linear forwards; }
+.top { gap: 10px; }
+.cats-note b { color: #e0218a; }
+
+/* parents' button, the big play button, pictures, title and frame */
+#lock { background: radial-gradient(120% 80% at 26% 6%, #fff 0, #fff0 55%), linear-gradient(165deg, #fffdf0, #ffe9a6); box-shadow: inset 0 3px 2px #fffc, inset 0 -6px 5px #0002, 0 5px 0 #17324d66, 0 12px 10px #0004; }
+#welcome .play { background: radial-gradient(60% 45% at 34% 22%, #fffd 0, #fff0 100%), radial-gradient(90% 55% at 50% 125%, #7dff9f 0, #0000 62%), radial-gradient(circle at 50% 40%, #3bd16d, #17a244 60%, #0d6f2c);
+  border-color: #eafff0; box-shadow: inset 0 6px 5px #fffb, inset 0 -14px 12px #0004, inset 6px 0 8px #fff4, 0 10px 0 #0e5c26, 0 12px 0 #0003, 0 26px 24px #0006; }
+#welcome .play svg { filter: drop-shadow(0 4px 0 #0a5a22) drop-shadow(0 8px 5px #0005); }
+.card { background: linear-gradient(160deg, #fff, #e8f2ff); box-shadow: inset 0 3px 4px #fff, inset 0 -5px 8px #0002, 0 8px 0 #0003, 0 16px 16px #0003; }
+.page-art .card { box-shadow: inset 0 0 8px #0003, 0 12px 14px #0005; }
+.card:active { translate: 0 4px; box-shadow: inset 0 3px 8px #0003, 0 3px 0 #0003, 0 6px 8px #0003; }
+h1, .top h2 { background: linear-gradient(#fff, #ffeef8); box-shadow: inset 0 3px 2px #fff, inset 0 -5px 4px #0001, 0 5px 0 #ffb300, 0 11px 10px #0003; }
+.top h2 { box-shadow: inset 0 3px 2px #fff, inset 0 -5px 4px #0001, 0 6px 0 #0002, 0 12px 10px #0003; }
+main { box-shadow: inset 0 0 14px #0002, 0 8px 0 #0003, 0 18px 18px #0003; }
