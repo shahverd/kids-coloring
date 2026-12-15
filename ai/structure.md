@@ -12,7 +12,7 @@
 - `src/area-hint.ts` — makes the last one or two white areas glow after a quiet moment.
 - `src/update.ts` — parents’ button: download the app’s cached files again, reload (keeps the child’s data).
 - `src/engine.ts` — canvas engine: region detection, strokes, stickers, magic wand, eraser, undo (also of "clear all"), pack/unpack.
-- `src/crayons.ts` — solid colors, pattern and metallic crayons.
+- `src/crayons.ts` — solid colors, pattern and metallic colors of the colored pencils.
 - `src/stamps.ts` — stickers as SVG paths (used by canvas and buttons).
 - `src/zoom.ts` — two-finger zoom/pan (CSS transform of `#stage`) and mouse wheel.
 
@@ -31,7 +31,7 @@
 ## Friends, sound, data
 - `src/buddies.ts` — cartoon friends that say tips. `src/characters.ts` — their SVGs.
 - `src/tips.ts` — built-in tips, common lessons, parents' recordings.
-- `src/sound.ts` — tap effects and music playlist (Web Audio).
+- `src/sound.ts` — tap effects, the xylophone note of each pencil (`note(i)`, synthesized) and music playlist (Web Audio).
 - `src/names.ts` — spoken button names (`data-say`) and praise.
 - `src/assets.ts` — on-demand download + Cache Storage.
 - `src/store.ts` — IndexedDB (`paintings`, `voices`).

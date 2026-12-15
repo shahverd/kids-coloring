@@ -3,7 +3,7 @@ import { musicRing } from './music-ring';
 /**
  * Sound effects and background music.
  *
- * - Every touch makes a small childlike sound: a pop on the picture, a squeaky pop on a crayon, a bloop on buttons.
+ * - Every touch makes a small childlike sound: a pop on the picture, a xylophone note on a pencil, a bloop on buttons.
  *   Files live in src/audio/sfx/<kind>/1.mp3, 2.mp3 … (kinds: paint, crayon, button, hello); one is picked at random,
  *   with a slight pitch change so it never sounds the same twice.
  * - Music: every file in src/audio/music/ goes into a shuffled playlist. It starts with the first touch (browsers do not
@@ -14,7 +14,7 @@ import { musicRing } from './music-ring';
  */
 export type Kind = 'paint' | 'crayon' | 'button' | 'hello';
 export interface Volumes { musicVolume: number; sfxVolume: number }
-export interface SoundApi { apply(v: Volumes): void; play(kind: Kind): void; preview(): void; duck(on: boolean): void; mute(on: boolean): void; prepare(): Promise<void> }
+export interface SoundApi { apply(v: Volumes): void; play(kind: Kind): void; note(i: number): void; preview(): void; duck(on: boolean): void; mute(on: boolean): void; prepare(): Promise<void> }
 
 const sfxFiles = import.meta.glob('./audio/sfx/*/*.{mp3,m4a,ogg,wav}', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 const musicFiles = import.meta.glob('./audio/music/*.{mp3,m4a,ogg,wav}', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
@@ -27,7 +27,7 @@ const curve = (v: number) => (Math.max(0, Math.min(100, v)) / 100) ** 1.5; // sl
 
 export function setupSound(initial: Volumes): SoundApi {
   const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-  if (!AC) return { apply() {}, play() {}, preview() {}, duck() {}, mute() {}, async prepare() {} };
+  if (!AC) return { apply() {}, play() {}, note() {}, preview() {}, duck() {}, mute() {}, async prepare() {} };
   const ctx = new AC();
   const sfxBus = ctx.createGain(); sfxBus.connect(ctx.destination);
   const musicBus = ctx.createGain(); musicBus.connect(ctx.destination);
@@ -54,6 +54,24 @@ export function setupSound(initial: Volumes): SoundApi {
     source.playbackRate.value = 0.94 + Math.random() * 0.14;
     source.connect(sfxBus);
     source.start();
+  }
+
+  /** Choosing a pencil rings a soft xylophone note. The scale is pentatonic, so any two notes sound good together. */
+  const SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21];   // semitones above C5
+  function note(i: number) {
+    if (sfx <= 0 || muted) return;
+    const t = ctx.currentTime, f = 523.25 * 2 ** (SCALE[i % SCALE.length] / 12);
+    const out = ctx.createGain();
+    out.gain.setValueAtTime(0.0001, t);
+    out.gain.exponentialRampToValueAtTime(0.6, t + 0.008);
+    out.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+    out.connect(sfxBus);
+    for (const [mult, level, type] of [[1, 1, 'triangle'], [2, 0.3, 'sine'], [3, 0.07, 'sine']] as const) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.value = f * mult; g.gain.value = level;
+      o.connect(g); g.connect(out);
+      o.start(t); o.stop(t + 0.65);
+    }
   }
 
   // ---- music ---------------------------------------------------------------------------------
@@ -144,7 +162,9 @@ export function setupSound(initial: Volumes): SoundApi {
   const touch = () => { touched = true; sync(); };
   window.addEventListener('pointerdown', e => {
     touch();                                                        // first touch: sound is allowed from now on
-    if (e.isPrimary && e.target instanceof Element) play(kindOf(e.target)); // the second finger of a pinch stays silent
+    if (!e.isPrimary || !(e.target instanceof Element)) return;       // the second finger of a pinch stays silent
+    const pencil = e.target.closest<HTMLElement>('.crayon');
+    if (pencil) note(Number(pencil.dataset.note ?? 0)); else play(kindOf(e.target));
   }, true);
   for (const type of ['pointerup', 'click', 'keydown'] as const) window.addEventListener(type, touch, true);
   document.addEventListener('visibilitychange', () => sync());
@@ -155,6 +175,7 @@ export function setupSound(initial: Volumes): SoundApi {
     /** New volumes (from the settings panel). */
     apply(v: Volumes) { music = v.musicVolume; sfx = v.sfxVolume; levels(); sync(); },
     play,
+    note,
     /** A pop to hear the effects volume while the slider moves. */
     preview() { const now = Date.now(); if (now - previewed > 160) { previewed = now; play('crayon'); } },
     /** Quieter music while somebody is talking. */

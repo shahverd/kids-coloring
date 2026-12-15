@@ -272,14 +272,16 @@ boxes.forEach((set, n) => {
   const box = document.createElement('div');
   box.className = 'box';
   const half = set.crayons.length > 6 ? Math.ceil(set.crayons.length / 2) : 0;
+  let note = 0;
   for (const part of [set.crayons.slice(0, half), set.crayons.slice(half)]) {
     const row = document.createElement('div');
     row.className = 'row-c';
     for (const crayon of part) {
       const b = document.createElement('button');
       b.className = 'crayon';
-      b.innerHTML = '<i></i>';
-      b.querySelector('i')!.style.background = crayon.css;
+      b.innerHTML = '<u></u><i></i>';
+      b.style.setProperty('--paint', crayon.css);
+      b.dataset.note = String(note++);                // its note on the xylophone scale (sound.ts)
       b.setAttribute('aria-label', crayon.name);
       b.setAttribute('aria-pressed', String(crayon.paint === engine.color));
       b.onclick = () => { engine.color = crayon.paint; engine.tool = 'paint'; select(b); };
