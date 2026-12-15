@@ -1,0 +1,13 @@
+# Cloudflare reads this file at deploy time; it is not served and not part of the offline file list.
+
+# Files under /assets/ have their content hash in the name: cache for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# These must always be re-checked, or an update (and the offline file list) would not reach users.
+/sw.js
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache

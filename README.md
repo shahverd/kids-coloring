@@ -48,7 +48,8 @@ npm run preview    # دیدن خروجی ساخته‌شده (همراه با ح
 - `?welcome` در انتهای آدرس: نمایش دوباره‌ی صفحه‌ی خوشامد
 - `?debug`: نمایش نقشه‌ی ناحیه‌های رنگ‌آمیزی
 
-**انتشار:** هر push روی شاخه‌ی `master` برنامه را روی GitHub Pages منتشر می‌کند.
+**انتشار:** هر push روی شاخه‌ی `master` برنامه را (پس از تست و بیلد) روی Cloudflare منتشر می‌کند. تنظیمات در `wrangler.jsonc` و `.github/workflows/cloudflare.yml` است و فقط دو Secret در مخزن لازم دارد: `CLOUDFLARE_API_TOKEN` و `CLOUDFLARE_ACCOUNT_ID`.
+برای انتشار دستی: `npm run build -- --base=./` و سپس `npx wrangler deploy`.
 
 ## افزودن نقاشی
 فایل SVG را در `src/illustrations/` بگذارید (یا در زیرپوشه‌ی یک موضوع، طبق `src/lists.ts`). فهرست جداگانه‌ای لازم نیست.

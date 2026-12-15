@@ -1,5 +1,6 @@
 # Changelog (newest first)
 
+- 2026-12-15: hosting moved from GitHub Pages to Cloudflare (Workers static assets): `wrangler.jsonc`, `public/_headers`, `.github/workflows/cloudflare.yml` replaces `static.yml`; `_`-files are kept out of the service worker's file list.
 - 2026-12-15: buttons restyled as glossy "gel" candies (pills for wide buttons, round balls for tools, white letters with colored outline); icons unchanged.
 - 2026-12-15: all icons (tools, buttons, topics, prizes, balloons, gift, wand, parents' sign) replaced by free cheerful artwork in `src/art/` (Fluent Emoji Flat, Noto eraser); credits added.
 - 3D button skin (gloss, bevel, thickness, shadow) across the app; parents' hold-button also on the topics page with a hint for parents.

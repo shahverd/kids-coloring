@@ -1,7 +1,7 @@
 # AI notes — start here
 
 **نقاشک (Naghashak)**: a Persian, RTL coloring book for small children who cannot read. Vite + TypeScript, no framework,
-no backend. Installable PWA, deployed to GitHub Pages from `master` (`.github/workflows/static.yml`).
+no backend. Installable PWA, deployed to Cloudflare (Workers static assets) from `master` (`.github/workflows/cloudflare.yml`, `wrangler.jsonc`).
 
 | Read | When |
 |---|---|

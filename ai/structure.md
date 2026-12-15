@@ -44,6 +44,8 @@
 - `src/install.ts` — service-worker registration, install button / iOS instructions.
 - `src/sw-template.js` — service worker source; `vite.config.ts` fills in the file list and writes `dist/sw.js`.
 - `vite.config.ts` — no asset inlining; offline plugin.
+- `wrangler.jsonc` — Cloudflare deploy config (serves `dist/` as static assets). `public/_headers` — Cloudflare cache rules (not served, not precached).
+- `.github/workflows/cloudflare.yml` — test, build and deploy to Cloudflare on push to `master`.
 - `public/manifest.webmanifest` — app name and icons; PNG icons (both friends on a rainbow) sit next to it.
 - `scripts/check-ai-docs.mjs` — checks this file. `scripts/make-voices.py` + `scripts/voice-lines.json` — all spoken lines (Gemini TTS, run by `.github/workflows/voices.yml`).
 - `scripts/make-pictures.py` — source of the drawn pictures in the root (`10-`…`13-`), `animals/ fruits/ shapes/ hygiene/ dressing/ nature/ sea/ space/` and their spoken tips. Edit there and re-run; do not hand-edit those SVGs.
