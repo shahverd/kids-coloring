@@ -14,7 +14,7 @@ Commands: `npm install`, `npm run dev`, `npm run build`, `npm run preview`, `npm
 ## Product rules
 - The child cannot read: use pictures, motion and sound; text is for parents (all UI text is Persian).
 - Big touch targets; nothing destructive on one tap; parent settings stay behind the 3 s hold + multiplication.
-- Style: thick navy outline `#17324d`, round corners, raised buttons, free cheerful icon pictures (`src/art/`, via `src/icons.ts`), no text emoji in
+- Style: thick navy outline `#17324d`, round corners, glossy gel buttons, free cheerful icon pictures (`src/art/`, via `src/icons.ts`), no text emoji in
   child-facing UI. Fonts: Lalezar (headings, buttons), Vazirmatn (text).
 - Honor `prefers-reduced-motion`.
 
