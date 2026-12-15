@@ -40,7 +40,7 @@ export function setupGallery(o: GalleryOptions) {
     const topics = mode === 'pick' && !tab;   // first page: the topics; then the pictures of one topic
     const shown = mode === 'pick' ? all.filter(p => o.listOf(p) === tab) : Object.keys(o.files).sort().filter(p => o.thumbs[p]);   // also from topics that are switched off
     const title = lists.find(l => l.id === tab)?.title;
-    const header = `<div class="top">${mode === 'pick' && tab ? `<button class="close back" data-back="1" aria-label="برگشت">${arrow}</button>` : ''}<button class="close" aria-label="برگشت به نقاشی">${icon('brush')}</button>
+    const header = `<div class="top">${mode === 'pick' && tab ? `<button class="close back" data-back="1" aria-label="برگشت">${arrow}</button>` : ''}<button class="close" aria-label="برگشت به نقاشی">${icon('brush')}</button>${mode === 'art' ? `<button class="close goto" data-goto="1" aria-label="فهرست نقاشی‌ها">${icon('palette')}<b>نقاشی‌ها</b></button>` : ''}
         <h2>${mode === 'art' ? `${icon('cup')} گالری من` : title ?? 'کدوم رو رنگ کنیم؟'}</h2>${topics ? `<button class="lock2" aria-label="والدین (سه ثانیه نگه دارید)"><span class="icon">${familyIcon}</span><b>والدین</b></button>` : ''}</div>`;
     const body = topics
       ? `<div class="cats">${tabs.map(l => `<button data-tab="${l.id}"><b>${icon(tabIcon[l.id] ?? 'palette')}</b>${l.title}</button>`).join('')}</div>
@@ -81,6 +81,7 @@ export function setupGallery(o: GalleryOptions) {
       return;
     }
     if (b.dataset.tab) { tab = b.dataset.tab; build(); root.scrollTo(0, 0); return; }
+    if (b.dataset.goto) { mode = 'pick'; tab = ''; build(); root.scrollTo(0, 0); return; }
     if (b.dataset.back) { tab = ''; build(); root.scrollTo(0, 0); return; }
     if (b.dataset.path) o.pick(b.dataset.path); else o.back();
   });

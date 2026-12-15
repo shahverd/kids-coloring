@@ -630,3 +630,5 @@ nav button { width: 62px; height: 62px; }
 @media (orientation: portrait) and (max-width: 699px) { nav button { width: 52px; height: 52px; min-height: 52px; } }
 @media (orientation: portrait) and (max-width: 350px) { nav button { width: 46px; height: 46px; min-height: 46px; } }
 @media (orientation: landscape) and (max-height: 520px) { nav button { width: 48px; height: 48px; min-height: 48px; } }
+.goto { --c: #ff5fa2; width: auto; padding: 0 16px; display: flex; align-items: center; gap: 8px; font-weight: 800; }
+.goto svg { width: 34px; height: 34px; }
