@@ -31,7 +31,8 @@ they call `sound.duck`. Music volume 0 = off; button names follow the effects vo
 ## Offline
 Service worker only in production. Navigation is network-first; other files cache-first. An update copies unchanged `assets/` files from older caches and downloads only new ones. Everything is precached except
 songs (only `starter.mp3`). Range requests are answered with 206 for iOS. CI builds with `--base=./`, so use relative URLs
-(`import.meta.env.BASE_URL` in code).
+(`import.meta.env.BASE_URL` in code). `public/_headers` (Cloudflare cache rules) is not served, so `vite.config.ts` keeps every
+file starting with `_` out of the precache list; otherwise the worker install would fail on a 404.
 
 ## Layout
 Portrait phone (`max-width 699`), landscape phone (`max-height 520`), wide grid (`landscape, min-width 700`).
@@ -45,5 +46,5 @@ Themed content exists in git only as `public/vault/*.bin` (AES-GCM, key = PBKDF2
 1. Ask the owner for the **parents' 3-digit code** (رمز سه‌رقمی والدین). It is never written in the repo, the docs or memory; use it only as the `VAULT_CODE` environment variable of the command, and do not echo it in logs or commit messages.
 2. Put the new files in `src/illustrations/<topic>/` (picture `NN-name.svg`; tips in `NN-name.audio/1.mp3` and optional `1.txt`). A new topic also needs an entry in `src/lists.ts`.
 3. Run `VAULT_CODE=<code> npm run vault`. It moves the topic folders to `private/` (git ignores it), decrypts what is already in `public/vault/`, adds or replaces the new files and encrypts everything again. A wrong code changes nothing. To delete a file: `VAULT_CODE=<code> node scripts/vault.mjs --remove <topic>/<file>`.
-4. Check that `git status` shows no plain themed file, then commit `public/vault/` and push; GitHub Pages deploys without any secret.
+4. Check that `git status` shows no plain themed file, then commit `public/vault/` and push; the Cloudflare workflow deploys it and needs no vault secret.
 5. A fresh clone has no `private/`: that is fine, the encrypted files are the only copy in git, so never delete `public/vault/`.
