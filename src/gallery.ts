@@ -18,8 +18,8 @@ export interface GalleryOptions {
   back: () => void;                // leave the gallery, same picture
 }
 
-const tabIcon: Record<string, IconName> = { free: 'palette', numbers: 'numbers', hygiene: 'brush', dressing: 'shirt', animals: 'paw', fruits: 'apple', shapes: 'shapes', vehicles: 'truck', nature: 'tree', sea: 'fish', space: 'rocket', guards: 'paw', icequeen: 'sparkle', catmouse: 'paw', racers: 'truck', littlefish: 'fish' };
-const arrow = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+const tabIcon: Record<string, IconName> = { free: 'palette', numbers: 'numbers', hygiene: 'toothbrush', dressing: 'shirt', animals: 'paw', fruits: 'apple', shapes: 'shapes', vehicles: 'truck', nature: 'tree', sea: 'fish', space: 'rocket', guards: 'dog', icequeen: 'crown', catmouse: 'mouse', racers: 'racecar', littlefish: 'fish' };
+const arrow = icon('back');
 
 export function setupGallery(o: GalleryOptions) {
   const root = document.querySelector<HTMLElement>('#gallery')!;

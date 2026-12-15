@@ -26,7 +26,7 @@
 - `src/done.ts` — hanging animation and the list of pictures hung on the wall.
 - `src/loader.ts` — download screen with the snail, retry/cancel.
 - `src/music-ring.ts` — ring shown while the first song downloads.
-- `src/icons.ts` — `familyIcon` and `icon(name)` drawn icons.
+- `src/icons.ts` — `familyIcon`, `unzoomIcon` and `icon(name)`: inline SVG from the free pictures in `src/art/` (name list `IconName`).
 
 ## Friends, sound, data
 - `src/buddies.ts` — cartoon friends that say tips. `src/characters.ts` — their SVGs.
@@ -50,6 +50,7 @@
 
 ## Content folders
 - `src/illustrations/` — free pictures; subfolders (`numbers/`, `vehicles/`, …) are topics from `src/lists.ts`; `<name>.audio/` holds tips.
+- `src/art/` — free icon pictures (Fluent Emoji Flat MIT, one Noto Emoji Apache-2.0), licenses and `CREDITS.md`. Not pictures to color: never put them in `illustrations/`.
 - `src/audio/` — `music/`, `sfx/<kind>/`, `names/`, `CREDITS.md`. `src/common-tips/` — lessons for pictures without tips.
 
 - `scripts/vault.mjs` — `npm run vault`: moves themed folders to private/ and encrypts them into public/vault/.

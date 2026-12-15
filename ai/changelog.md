@@ -1,5 +1,6 @@
 # Changelog (newest first)
 
+- 2026-12-15: all icons (tools, buttons, topics, prizes, balloons, gift, wand, parents' sign) replaced by free cheerful artwork in `src/art/` (Fluent Emoji Flat, Noto eraser); credits added.
 - 3D button skin (gloss, bevel, thickness, shadow) across the app; parents' hold-button also on the topics page with a hint for parents.
 
 - Gallery picks a topic first, then pictures (back arrow); 9 new guard-dog pictures added (guards/05–13).
