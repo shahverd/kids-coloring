@@ -26,8 +26,8 @@ svg { width: 30px; height: 30px; display: block; margin: auto; fill: none; strok
 .box { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 156px; padding: 0 16px 14px; isolation: isolate; }
 .box[hidden] { display: none; }
 .box::before { content: ""; position: absolute; inset: 58px 6px 8px; z-index: -1; border-radius: 10px; background: linear-gradient(#5a2306, #a8480f); transform: perspective(200px) rotateX(12deg); }
-.box::after { content: "🖍️ مدادرنگی‌های من 🖍️"; position: absolute; inset: auto 6px 0; height: 44px; z-index: 2; pointer-events: none; line-height: 46px; font-weight: 800; color: #fff; text-shadow: 0 2px 0 #0006;
-  border-radius: 6px 6px 16px 16px; border-top: 6px solid #ffe14d; background: linear-gradient(90deg, #0004, #fff3 25%, #0000 55%, #0005), #ff6a21; box-shadow: inset 0 -7px 0 #0003, 0 8px 10px #0005; }
+.box::after { content: "مدادرنگی‌های من"; position: absolute; inset: auto 6px 0; height: 44px; z-index: 2; pointer-events: none; line-height: 46px; font-weight: 800; color: #fff; text-shadow: 0 2px 0 #0006;
+  border-radius: 6px 6px 16px 16px; border-top: 6px solid #ffe14d; background: url(./art/crayon.svg) no-repeat 14px 50% / 28px, url(./art/crayon.svg) no-repeat calc(100% - 14px) 50% / 28px, linear-gradient(90deg, #0004, #fff3 25%, #0000 55%, #0005), #ff6a21; box-shadow: inset 0 -7px 0 #0003, 0 8px 10px #0005; }
 .row-c { display: flex; justify-content: center; height: 80px; margin-top: -36px; position: relative; }
 #palette .crayon { flex: 1; max-width: 46px; min-width: 0; min-height: 0; height: 84px; padding: 0 2px; border: 0; background: none; box-shadow: none; filter: drop-shadow(2px 2px 2px #0007); transition: translate .15s; }
 .crayon i { display: block; position: relative; height: 100%; border-radius: 3px; clip-path: polygon(42% 0, 58% 0, 100% 25%, 100% 100%, 0 100%, 0 25%); }
@@ -74,7 +74,7 @@ nav button, #places button, #unzoom, .close, .tabs button, .cats button { --c: #
 nav button:active, #places button:active, .close:active, .tabs button:active, .cats button:active { translate: 0 5px; box-shadow: inset 0 -2px 0 #0003, 0 1px 0 color-mix(in srgb, var(--c), #000 40%); }
 nav { padding-bottom: 8px; gap: 14px; }
 nav button { width: 66px; height: 62px; border-radius: 22px; }
-nav svg { stroke-width: 3; filter: drop-shadow(0 2px 0 #0005); }
+nav svg.ic { width: 42px; height: 42px; }
 #undo { --c: #2196f3; } #eraser { --c: #ff6fb5; } #reset { --c: #ff8a00; } #save { --c: #22b455; }
 #eraser[aria-pressed="true"] { --c: #d81b78; outline: 4px solid var(--accent); }
 #reset.armed { --c: #e53935; }
@@ -105,7 +105,7 @@ nav svg { stroke-width: 3; filter: drop-shadow(0 2px 0 #0005); }
 .page-art .card { border: 10px solid #ff5fa2; border-radius: 14px; rotate: -3deg; }
 .page-art .card:nth-child(3n+2) { border-color: #8b5cf6; rotate: 3deg; }
 .page-art .card:nth-child(3n) { border-color: #22b455; rotate: -1deg; }
-.page-art .card::before { content: "📌"; position: absolute; top: -28px; left: 50%; translate: -50% 0; font-size: 1.6rem; }
+.page-art .card::before { content: url(./art/pin.svg); position: absolute; top: -30px; left: 50%; translate: -50% 0; filter: drop-shadow(0 2px 1px #0005); }
 .page-art .card.none { grid-column: 1 / -1; aspect-ratio: auto; min-height: 180px; rotate: none; font-size: 3rem; }
 .none span { display: block; font-size: 1.1rem; }
 
@@ -176,7 +176,7 @@ svg.char { width: 100%; height: auto; margin: 0; fill: none; stroke: none; strok
 @keyframes crawl { to { rotate: 8deg; } }
 @media (prefers-reduced-motion: reduce) { #loader .walker { animation: none; } }
 .floor-art img:not([src]) { visibility: hidden; }
-.floor-art:has(img:not([src]))::after { content: '🖍️'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 2rem; }
+.floor-art:has(img:not([src]))::after { content: url(./art/crayon.svg); position: absolute; inset: 0; display: grid; place-items: center; }
 
 /* First song downloading: top left corner of the picture, never over a button */
 #music-ring { position: absolute; top: 8px; left: 8px; z-index: 5; width: 48px; height: 48px; display: grid; place-items: center; font-size: 22px; pointer-events: none; }
@@ -207,6 +207,7 @@ nav button { width: 62px; padding-inline: 4px; }
   #palette .crayon { height: 64px; }
   .row-c:empty + .row-c { margin-bottom: 16px; }
   nav button { height: 50px; min-height: 50px; width: 58px; border-radius: 16px; }
+  nav svg.ic { width: 36px; height: 36px; }
 }
 
 /* Parents' button: a grown-up sign with its name, different from the children's candy buttons */
@@ -333,7 +334,8 @@ body { background: radial-gradient(circle at 34px 38px, #ffd93b88 0 22px, transp
 nav #reset { margin-inline-start: 24px; }
 #done { position: absolute; bottom: 8px; right: 8px; z-index: 6; display: flex; align-items: center; gap: 4px; min-height: 46px; padding: 2px 12px; border: 3px solid #fff; border-radius: 99px; background: #22b455; color: #fff; box-shadow: 0 4px 0 #116b30, 0 6px 10px #0004; direction: rtl; }
 #done[hidden] { display: none; }
-#done svg { width: 24px; height: 24px; margin: 0; stroke-width: 4; }
+#done svg.ic { width: 32px; height: 32px; margin: 0; }
+#unzoom svg.ic { width: 36px; height: 36px; }
 #done b { font-size: 1.1rem; }
 
 /* ---- stickers ---- */
@@ -393,6 +395,7 @@ nav #reset { margin-inline-start: 24px; }
   .sticker { width: 48px; height: 48px; min-width: 0; min-height: 0; }
   nav { gap: 6px; padding-bottom: 6px; }
   nav button { width: 48px; height: 46px; min-width: 0; min-height: 46px; }
+  nav svg.ic { width: 32px; height: 32px; }
   nav #reset { margin-inline-start: 12px; }
   .buddy { top: 30%; }
 }
@@ -450,15 +453,8 @@ header h1 img { width: 38px; height: 38px; }
 #wand { flex: none; width: 64px; height: 126px; min-width: 0; margin-bottom: 8px; padding: 4px 2px; border: 3px solid #fff; border-radius: 20px; box-shadow: 0 5px 0 #4c1d95, 0 0 14px #a66bff99;
   background: radial-gradient(circle at 50% 28%, #c7a6ff, #6d28d9 70%); }
 #wand[hidden] { display: none; }
-#wand svg { width: 100%; height: 100%; fill: none; stroke: none; overflow: visible; }
-#wand .stick { fill: #fff; stroke: #17324d; stroke-width: 3; }
-#wand .stripes { stroke: #ff5fa2; stroke-width: 5; }
-#wand .star { fill: #ffd93b; stroke: #17324d; stroke-width: 3; }
-#wand .face circle { fill: #17324d; } #wand .face path { stroke: #17324d; stroke-width: 2.5; }
-#wand .spark { fill: #fff; transform-box: fill-box; transform-origin: center; animation: twinkle 1.6s ease-in-out calc(var(--i) * .4s) infinite; }
-@keyframes twinkle { 0%, 100% { scale: .3; opacity: .3; } 50% { scale: 1.1; opacity: 1; } }
+#wand svg { width: 100%; height: 100%; overflow: visible; }
 #wand[aria-checked="true"] { translate: 0 -10px; border-color: #ffe14d; background: radial-gradient(circle at 50% 28%, #fff6a8, #ff9a3d 45%, #d81b9a 90%); animation: enchanted .8s ease-in-out infinite alternate; }
-#wand[aria-checked="true"] .spark { fill: #fff3a0; animation-duration: .6s; }
 #wand[aria-checked="true"] svg { animation: swing .5s ease-in-out infinite alternate; }
 @keyframes enchanted { from { box-shadow: 0 0 6px 2px #ffe14d, 0 5px 0 #9d174d; } to { box-shadow: 0 0 22px 9px #ffe14d, 0 5px 0 #9d174d; } }
 @keyframes swing { from { rotate: -9deg; } to { rotate: 9deg; } }
@@ -466,7 +462,7 @@ header h1 img { width: 38px; height: 38px; }
 @media (orientation: portrait) and (max-width: 699px) { #wand { width: 56px; height: 100px; margin-bottom: 4px; border-radius: 16px; } }
 @media (orientation: portrait) and (max-width: 350px) { #wand { width: 48px; } }
 @media (orientation: landscape) and (max-height: 520px) { #wand { width: 48px; height: 96px; margin-bottom: 6px; } }
-@media (prefers-reduced-motion: reduce) { #wand .spark, #wand[aria-checked="true"], #wand[aria-checked="true"] svg { animation: none; } #wand[aria-checked="true"] { box-shadow: 0 0 14px 6px #ffe14d; } }
+@media (prefers-reduced-motion: reduce) { #wand[aria-checked="true"], #wand[aria-checked="true"] svg { animation: none; } #wand[aria-checked="true"] { box-shadow: 0 0 14px 6px #ffe14d; } }
 
 /* ---- the loader takes the picture's place inside the drawing area ---- */
 #loader { position: absolute; z-index: 8; background: #fff; }
@@ -536,17 +532,16 @@ header h1 img { width: 38px; height: 38px; }
 @media (prefers-reduced-motion: reduce) { #helper figure { animation: none; } }
 
 /* balloons to pop while a hung picture is admired */
-#helper .balloon { position: absolute; left: calc(var(--x) * (100% - 76px)); top: 100%; width: 76px; height: 120px; touch-action: none; cursor: pointer; animation: rise linear infinite; }
-#helper .balloon i { display: block; width: 76px; height: 92px; border: 4px solid var(--ink); border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0 9px, transparent 10px), var(--c); }
-#helper .balloon::after { content: ''; position: absolute; left: 37px; top: 92px; width: 3px; height: 28px; background: var(--ink); }
+#helper .balloon { position: absolute; left: calc(var(--x) * (100% - 92px)); top: 100%; width: 92px; height: 120px; touch-action: none; cursor: pointer; animation: rise linear infinite; }
+#helper .balloon svg { display: block; width: 100%; height: 100%; margin: 0; filter: hue-rotate(var(--h)) drop-shadow(0 4px 4px #0003); }
 #helper .balloon.popped { animation-play-state: paused; pointer-events: none; }
-#helper .balloon.popped i { animation: pop .3s ease-out forwards; }
-#helper .balloon.popped::after { display: none; }
+#helper .balloon.popped svg { animation: pop .3s ease-out forwards; }
 @keyframes rise { to { transform: translateY(calc(-100dvh - 140px)); } }
 @keyframes pop { 60% { transform: scale(1.5); opacity: .8; } to { transform: scale(1.8); opacity: 0; } }
 
 /* a present for progress */
 #helper .present { display: grid; justify-items: center; animation: frame-in .6s cubic-bezier(.3, 1.6, .5, 1) both; }
+#helper .present button svg.ic { width: 72%; height: 72%; }
 #helper .present button { width: min(220px, 60vmin); aspect-ratio: 1; border: 5px solid var(--ink); border-radius: 40px; background: #fff; box-shadow: 0 8px 0 var(--ink); font-size: min(130px, 36vmin); cursor: pointer; animation: wiggle 1s ease-in-out infinite; }
 @keyframes wiggle { 25% { rotate: -7deg; } 75% { rotate: 7deg; } }
 @media (prefers-reduced-motion: reduce) { #helper .present, #helper .present button { animation: none; } }

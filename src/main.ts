@@ -3,7 +3,7 @@ import { unlocked, vaultOf, vaultFiles } from './vault';
 import { transition } from './transition';
 import { setupZoomHint } from './zoom-hint';
 import { welcome } from './welcome';
-import { familyIcon, icon } from './icons';
+import { familyIcon, icon, unzoomIcon } from './icons';
 import { stamps, stampSvg } from './stamps';
 import { setupInstall } from './install';
 import { setupNames, nameUrls } from './names';
@@ -410,7 +410,7 @@ async function present(host: HTMLElement) {
   const gift = openGift();
   if (!gift) return;
   host.classList.remove('quiet');
-  host.innerHTML = `<div class="present"><button aria-label="هدیه">🎁</button></div>`;
+  host.innerHTML = `<div class="present"><button aria-label="هدیه">${icon('gift')}</button></div>`;
   const box = host.querySelector('button')!;
   await new Promise<void>(open => { box.onclick = () => open(); setTimeout(open, 8000); });
   const friends = settings.buddies.length ? settings.buddies : [friendOf(settings.theme)];
@@ -515,6 +515,12 @@ $('#pick').onclick = () => browse('pick');
 $('#wall').onclick = () => browse('art');
 $('#lock .icon').innerHTML = familyIcon;
 $('#pick b').innerHTML = icon('crayon');
+$('#undo').innerHTML = icon('undo');
+$('#eraser').innerHTML = icon('eraser');
+$('#reset').innerHTML = `<span class="bin">${icon('bin')}</span><span class="ok">${icon('check')}</span>`;
+$('#wand').innerHTML = icon('wand');
+$('#unzoom').innerHTML = unzoomIcon();
+$('#done').insertAdjacentHTML('afterbegin', icon('pin'));
 $('#wall b').innerHTML = icon('picture');
 bindParents = setupParents($('#lock'), settings, counts, {
   get tipped() { return pictureCountWithTips(); },
